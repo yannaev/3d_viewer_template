@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <script type="module" src="src/model-viewer.min.js"></script>
+  <style>
+      html, body {
+          height: 100%;
+          margin: 0;
+          background-color: #ffffff;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+      }
+      model-viewer {
+          width: 100vw;
+          height: 90vh;
+          background-color: #ffffff;
+      }
+
+      .buttons {
+          position: fixed;
+          bottom: 20px;
+          left: 20px;
+          display: flex;
+          gap: 10px;
+      }
+
+      button {
+          border: 1px solid #000;
+          padding: 10px 20px;
+          font-size: 15px;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: all 0.2s ease-in-out;
+          letter-spacing: 0.5px;
+      }
+
+      button.active {
+          background: #000;
+          color: #fff;
+      }
+
+      button:not(.active) {
+          background: #fff;
+          color: #000;
+      }
+
+      button:hover:not(.active) {
+          background: #000;
+          color: #fff;
+      }
+
+      button:active {
+          transform: scale(0.97);
+      }
+  </style>
+</head>
+<body>
+  <model-viewer
+          id="viewer"
+          src="src/yl.glb"
+          camera-controls
+          auto-rotate
+          interaction-prompt="none"
+          shadow-intensity="0.5">
+
+    <div class="progress-bar hide" slot="progress-bar">
+      <div class="update-bar"></div>
+    </div>
+
+
+  </model-viewer>
+  <img src="src/logo.png" alt="Смотреть в дополненной реальности"
+       style="
+                  height: 60px;
+                  position: absolute;
+                  top: 10px;
+                  left: 10px;
+                  cursor: pointer;"
+       loading="lazy">
+  <div class="buttons">
+    <button id="btn1" class="active">Модель 1</button>
+    <button id="btn2">Модель 2</button>
+  </div>
+
+  <script>
+      const viewer = document.getElementById('viewer');
+      const btn1 = document.getElementById('btn1');
+      const btn2 = document.getElementById('btn2');
+
+      btn1.addEventListener('click', () => {
+          viewer.src = 'src/yl.glb';
+      });
+
+      btn2.addEventListener('click', () => {
+          viewer.src = 'src/maki.glb';
+      });
+
+      function setActive(activeBtn, src) {
+          viewer.src = src;
+          [btn1, btn2].forEach(btn => btn.classList.remove('active'));
+          activeBtn.classList.add('active');
+      }
+
+      btn1.addEventListener('click', () => setActive(btn1, 'src/yl.glb'));
+      btn2.addEventListener('click', () => setActive(btn2, 'src/maki.glb'));
+  </script>
+</body>
+</html>
